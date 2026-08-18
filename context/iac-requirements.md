@@ -8,7 +8,9 @@
 
 ## Service Context
 
-<!-- Copilot: summarize what the todo-service is and how it will be hosted (from docs/project-overview.md) -->
+The todo-service is a simple full-stack task management app: a React SPA frontend (`packages/frontend`, served on port 3000) backed by a stateless Node.js/Express API (`packages/backend`, port 4000) exposing CRUD routes under `/api/todos` with an in-memory data store. It's the baseline application for this Platform Engineering golden-path lab — the goal is not to change the service itself, but to build the surrounding IaC, CI/CD, and observability around it.
+
+For hosting, both the frontend and backend are containerized (Docker) and deployed to **AWS ECS Fargate** behind an Application Load Balancer, using the Slalom PE Lab ECS App golden-path Terraform module. The module provisions the VPC/networking, ECR repositories, ECS cluster and task definitions, ALB, security groups, and CloudWatch logging/Container Insights for observability.
 
 ---
 
